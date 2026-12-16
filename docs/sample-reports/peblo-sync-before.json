@@ -1,0 +1,67 @@
+{
+  "id": 3,
+  "url": "http://localhost:3000/",
+  "scanned_at": "2026-12-16T17:41:04.146768+00:00",
+  "summary": {
+    "counts": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 1,
+      "Low": 3,
+      "Info": 2
+    },
+    "score": 83,
+    "grade": "B"
+  },
+  "count": 6,
+  "findings": [
+    {
+      "check": "headers",
+      "title": "Page can be framed (clickjacking)",
+      "severity": "Medium",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Another site can load this page in an invisible iframe and trick users into clicking buttons.",
+      "fix": "Send X-Frame-Options: DENY or CSP frame-ancestors 'none'."
+    },
+    {
+      "check": "headers",
+      "title": "No Referrer-Policy",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Full URLs (which can contain tokens or IDs) leak to other sites in the Referer header.",
+      "fix": "Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer)."
+    },
+    {
+      "check": "headers",
+      "title": "X-Powered-By reveals the framework",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Server says: Express. Attackers use this to pick known exploits.",
+      "fix": "Express: app.disable('x-powered-by') or use helmet()."
+    },
+    {
+      "check": "cors",
+      "title": "CORS allows every website (*)",
+      "severity": "Low",
+      "owasp": "A01:2021 Broken Access Control",
+      "detail": "Any site can call this endpoint from a visitor's browser and read the result. Fine for public data, risky for private or paid APIs.",
+      "fix": "Restrict Access-Control-Allow-Origin to your own frontend origin(s)."
+    },
+    {
+      "check": "tls",
+      "title": "Local dev server uses HTTP",
+      "severity": "Info",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "detail": "Fine on your own laptop. Make sure the deployed version is HTTPS-only.",
+      "fix": "Nothing to do locally; enforce HTTPS + HSTS in production."
+    },
+    {
+      "check": "injection",
+      "title": "Injection tests skipped (no query parameters)",
+      "severity": "Info",
+      "owasp": "A03:2021 Injection",
+      "detail": "SQLi/XSS probes need a URL like /page?id=1 to have something to inject into.",
+      "fix": "Re-scan a page that takes parameters, e.g. a search or product URL."
+    }
+  ]
+}

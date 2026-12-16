@@ -1,0 +1,79 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --line: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --Critical: #a855f7;
+  --High: #ef4444;
+  --Medium: #f97316;
+  --Low: #eab308;
+  --Info: #3b82f6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1, h2, h3 { margin: 0 0 8px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.error { color: #fca5a5; }
+.center { text-align: center; }
+
+input { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-size: 15px; width: 100%; }
+button { background: var(--accent); color: #0f172a; border: 0; border-radius: 6px; padding: 10px 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button.link { background: none; color: var(--muted); padding: 0; }
+
+.login { max-width: 360px; margin: 80px auto; display: flex; flex-direction: column; gap: 12px; }
+.login label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+
+.scan-form { display: flex; gap: 8px; margin-bottom: 6px; }
+.layout { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 12px; align-items: start; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+.report-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+.report-meta { flex: 1; min-width: 0; }
+.report-meta h2 { font-size: 18px; word-break: break-all; }
+.grade { width: 72px; height: 72px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; flex-shrink: 0; }
+.grade small { font-size: 11px; font-weight: 500; }
+.good { background: #14532d; color: #86efac; }
+.warn { background: #713f12; color: #fde68a; }
+.bad { background: #7f1d1d; color: #fecaca; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: transparent; border: 1px solid; padding: 4px 10px; font-size: 13px; }
+.chip.active { color: #0f172a !important; }
+
+.finding { border-left: 5px solid; background: #0f172a; border-radius: 6px; padding: 10px 12px; margin: 8px 0; cursor: pointer; }
+.finding-head { display: flex; align-items: center; gap: 10px; }
+.finding-title { flex: 1; }
+.finding-body p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+.badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #0f172a; min-width: 62px; text-align: center; }
+.tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; }
+
+.history-item { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 8px; width: 100%; text-align: left; background: transparent; color: var(--text); font-weight: 400; padding: 8px; border-radius: 6px; }
+.history-item:hover, .history-item.active { background: #0f172a; }
+.history-item .muted { grid-column: 2; }
+.history-url { overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.mini-grade { grid-row: span 2; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+.sev-Critical { border-color: var(--Critical); color: var(--Critical); }
+.sev-High { border-color: var(--High); color: var(--High); }
+.sev-Medium { border-color: var(--Medium); color: var(--Medium); }
+.sev-Low { border-color: var(--Low); color: var(--Low); }
+.sev-Info { border-color: var(--Info); color: var(--Info); }
+.finding.sev-Critical, .finding.sev-High, .finding.sev-Medium, .finding.sev-Low, .finding.sev-Info { color: var(--text); }
+.badge.sev-Critical, .chip.active.sev-Critical { background: var(--Critical); }
+.badge.sev-High, .chip.active.sev-High { background: var(--High); }
+.badge.sev-Medium, .chip.active.sev-Medium { background: var(--Medium); }
+.badge.sev-Low, .chip.active.sev-Low { background: var(--Low); }
+.badge.sev-Info, .chip.active.sev-Info { background: var(--Info); }
+.badge { color: #0f172a; }

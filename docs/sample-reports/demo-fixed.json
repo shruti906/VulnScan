@@ -1,0 +1,27 @@
+{
+  "id": 4,
+  "url": "http://127.0.0.1:5001/products?id=1&q=shoes",
+  "scanned_at": "2026-12-16T17:40:58.334934+00:00",
+  "summary": {
+    "counts": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Info": 1
+    },
+    "score": 100,
+    "grade": "A"
+  },
+  "count": 1,
+  "findings": [
+    {
+      "check": "tls",
+      "title": "Local dev server uses HTTP",
+      "severity": "Info",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "detail": "Fine on your own laptop. Make sure the deployed version is HTTPS-only.",
+      "fix": "Nothing to do locally; enforce HTTPS + HSTS in production."
+    }
+  ]
+}

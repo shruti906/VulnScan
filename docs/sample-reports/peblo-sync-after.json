@@ -1,0 +1,35 @@
+{
+  "id": 4,
+  "url": "http://localhost:3000/",
+  "scanned_at": "2026-12-16T17:41:07.936357+00:00",
+  "summary": {
+    "counts": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Info": 2
+    },
+    "score": 100,
+    "grade": "A"
+  },
+  "count": 2,
+  "findings": [
+    {
+      "check": "tls",
+      "title": "Local dev server uses HTTP",
+      "severity": "Info",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "detail": "Fine on your own laptop. Make sure the deployed version is HTTPS-only.",
+      "fix": "Nothing to do locally; enforce HTTPS + HSTS in production."
+    },
+    {
+      "check": "injection",
+      "title": "Injection tests skipped (no query parameters)",
+      "severity": "Info",
+      "owasp": "A03:2021 Injection",
+      "detail": "SQLi/XSS probes need a URL like /page?id=1 to have something to inject into.",
+      "fix": "Re-scan a page that takes parameters, e.g. a search or product URL."
+    }
+  ]
+}

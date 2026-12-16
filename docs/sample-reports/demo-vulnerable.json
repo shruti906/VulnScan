@@ -1,0 +1,115 @@
+{
+  "id": 3,
+  "url": "http://127.0.0.1:5001/products?id=1&q=shoes",
+  "scanned_at": "2026-12-16T17:40:55.946193+00:00",
+  "summary": {
+    "counts": {
+      "Critical": 1,
+      "High": 2,
+      "Medium": 2,
+      "Low": 6,
+      "Info": 1
+    },
+    "score": 0,
+    "grade": "F"
+  },
+  "count": 12,
+  "findings": [
+    {
+      "check": "sqli",
+      "title": "SQL injection in parameter 'id'",
+      "severity": "Critical",
+      "owasp": "A03:2021 Injection",
+      "detail": "Payload \"'\" produced a database error ('sqlite3.operationalerror'). The input is being pasted into a SQL query.",
+      "fix": "Use parameterised queries / an ORM; never build SQL with string concatenation. Also hide DB errors from users."
+    },
+    {
+      "check": "cookies",
+      "title": "Cookie 'session_id' readable by JavaScript (no HttpOnly)",
+      "severity": "High",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Looks like a session/auth cookie - any XSS can steal it and hijack the login.",
+      "fix": "Set the HttpOnly flag on the cookie."
+    },
+    {
+      "check": "xss",
+      "title": "Reflected XSS in parameter 'q'",
+      "severity": "High",
+      "owasp": "A03:2021 Injection",
+      "detail": "Sent '\"><vsa9cdfe6f>' and it came back unescaped, so a <script> would run in the victim's browser.",
+      "fix": "HTML-escape all output (use your template engine's auto-escaping) and add a strict CSP."
+    },
+    {
+      "check": "headers",
+      "title": "No Content-Security-Policy",
+      "severity": "Medium",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Without a CSP the browser will run any injected <script>, so one XSS bug = full account takeover.",
+      "fix": "Send a CSP such as \"default-src 'self'; frame-ancestors 'none'\" (Express: helmet())."
+    },
+    {
+      "check": "headers",
+      "title": "Page can be framed (clickjacking)",
+      "severity": "Medium",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Another site can load this page in an invisible iframe and trick users into clicking buttons.",
+      "fix": "Send X-Frame-Options: DENY or CSP frame-ancestors 'none'."
+    },
+    {
+      "check": "headers",
+      "title": "No X-Content-Type-Options: nosniff",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Browsers may 'sniff' an uploaded file as HTML/JS and execute it.",
+      "fix": "Send X-Content-Type-Options: nosniff"
+    },
+    {
+      "check": "headers",
+      "title": "No Referrer-Policy",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Full URLs (which can contain tokens or IDs) leak to other sites in the Referer header.",
+      "fix": "Send Referrer-Policy: strict-origin-when-cross-origin (or no-referrer)."
+    },
+    {
+      "check": "headers",
+      "title": "X-Powered-By reveals the framework",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Server says: PHP/5.6.40. Attackers use this to pick known exploits.",
+      "fix": "Express: app.disable('x-powered-by') or use helmet()."
+    },
+    {
+      "check": "headers",
+      "title": "Server header reveals a version",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "detail": "Server says: BaseHTTP/0.6 Python/3.13.3. Exact versions map directly to CVE lists.",
+      "fix": "Hide the version (nginx: server_tokens off; Apache: ServerTokens Prod)."
+    },
+    {
+      "check": "cookies",
+      "title": "Cookie 'session_id' missing Secure flag",
+      "severity": "Low",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "detail": "The cookie can be sent over plain HTTP and sniffed. (Site is on HTTP, so it cannot be set yet - fix HTTPS first.)",
+      "fix": "Set the Secure flag (and serve the site over HTTPS)."
+    },
+    {
+      "check": "cookies",
+      "title": "Cookie 'session_id' has no SameSite attribute",
+      "severity": "Low",
+      "owasp": "A01:2021 Broken Access Control",
+      "detail": "Without SameSite the cookie is attached to cross-site requests, which enables CSRF.",
+      "fix": "Set SameSite=Lax (or Strict for auth cookies)."
+    },
+    {
+      "check": "tls",
+      "title": "Local dev server uses HTTP",
+      "severity": "Info",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "detail": "Fine on your own laptop. Make sure the deployed version is HTTPS-only.",
+      "fix": "Nothing to do locally; enforce HTTPS + HSTS in production."
+    }
+  ]
+}
